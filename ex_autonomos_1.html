@@ -1,0 +1,131 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natália Joaquim, nº 219</title>
+    <style>
+        body {
+            color: black;
+            font-family: Arial;
+            line-height: 1.6;
+            max-width: 850px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #d35400;
+            border-bottom: 2px solid #d35400;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-top: 30px;
+        }
+
+        .card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            background: #fffcf9;
+        }
+
+        .answer {
+            color: #2c3e50;
+            font-style: italic;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            background: #eef2f7;
+        }
+
+        .pratico {
+            background: #eef2f7;
+            border-left: 5px solid #003366;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🎯 Exercícios Autónomos — Natália Joaquim, nº 219 </h1>
+
+    <h2>Lógica de Dados</h2>
+    <div class="card"><b>1.</b> Dá um exemplo de um dado da tarefa que seja um <b>Número</b> e um que seja <b>Texto</b>.
+    </div>
+    <div class="answer"><b>R: Número </b>-- data de prazo (deadline). <b>Texto </b>-- título da tarefa.</div>
+    <div class="card"><b>2.</b> Explica por que é que o ID de um utilizador nunca pode mudar, mesmo que ele mude de
+        nome.</div>
+    <div class="answer"><b>R:</b> O ID é a chave primária e chaves primárias são únicas: servem para identificar o
+        utilizador, por isso ela nunca pode mudar nem se repetir.</div>
+    <div class="card"><b>3.</b> No projeto, as tarefas têm estados. Onde guardarias essa lista de estados?</div>
+    <div class="answer"><b>R:</b> Guardaria em uma nova coluna dentro da tabela Tarefas. <b>Estado</b>(Texto: {"A
+        Fazer", "Fazendo", "Feito"}).</div>
+    <div class="card"><b>4.</b> Qual a vantagem de usar um SGBD em vez de guardar tudo num ficheiro de texto comum?
+    </div>
+    <div class="answer"><b>R:</b> É mais seguro, mais organizado e é possível lidar com mais dados mais facilmente,
+        garantindo melhor escalabilidade da informações guardadas.</div>
+
+    <h2>Modelagem de Entidades (Prático)</h2>
+    <div class="card pratico">
+        <b>5. Entidade "Projetos":</b> Uma tarefa pertence a um Projeto (ex: "Escola", "Trabalho").
+        <br>Desenha quais colunas uma tabela de <b>Projetos</b> deveria ter.
+    </div>
+     <div class="answer"><b>R:</b> <a href="https://shorturl.at/arEvU" target="_blank">Visualizar tabela aqui.</a></div>
+
+
+    <div class="card pratico">
+        <b>6. Entidade "Comentários":</b> Os utilizadores podem comentar nas tarefas.
+        <br>Que informações precisamos de guardar num comentário? (Ex: Texto, quem comentou, em que data...)
+    </div>
+<div class="answer"><b>R:</b> <a href="https://shorturl.at/pBsCN" target="_blank">Visualizar tabela aqui.</a></div>
+    <div class="card pratico">
+        <b>7. A Grande Ligação:</b> Na tabela de <b>Comentários</b>, como é que sabemos a qual tarefa aquele comentário
+        pertence?
+    </div>
+    <div class="answer"><b>R:</b> Através da TaskID que relacionamos nesta tabela.</div>
+    <div class="card"><b>8.</b> Se quisermos saber quantos comentários uma tarefa tem, usamos DDL ou DQL?</div>
+    <div class="answer"><b>R:</b> DQL (Data Query Language).</div>
+    <div class="card"><b>9.</b> O que aconteceria à nossa base de dados se apagássemos a tabela de Utilizadores por
+        erro?</div>
+    <div class="answer"><b>R:</b> De acordo com Integridade Referencial, se apagássemos a tabela de Utilizadores, apagariamos os dados que estivessem vinculadas ao utilizador.</div>
+    <div class="card"><b>10.</b> Define 3 campos que seriam "Obrigatórios" na criação de um perfil de utilizador.</div>
+    <div class="answer"><b>R:</b> Nome completo, e-mail, role, por exemplo.</div>
+
+
+
+    <h2>Refinamento do Sistema</h2>
+    <div class="card"><b>11.</b> Tipos de Utilizador: Como distinguirias um "Administrador" de um "Utilizador Comum" na
+        tabela?</div>
+    <div class="answer"><b>R:</b> Criaria uma nova tabela contendo - ID Utilizador, Papel(role), Nível de Acesso.</div>
+    <div class="card"><b>12.</b> Se uma tarefa tiver uma "Etiqueta" (Tag), como "Urgente", onde é melhor guardar isso?
+    </div>
+    <div class="answer"><b>R:</b> Em uma coluna na tabela tarefa. Esta coluna poderia se chamar <b>Prioridade</b>(Texto:
+        {"Urgente", "Curto Prazo", "Longo Prazo"}).</div>
+    </div>
+    <div class="card"><b>13.</b> Por que não devemos guardar a password tal como o utilizador a escreveu?</div>
+    <div class="answer"><b>R:</b> Por segurança do utilizador e suas informações. Deve-se ter proteção por meio de dados
+        criptografados.</div>
+    <div class="card"><b>14.</b> Imagina que queres listar tarefas por data de criação. Que coluna falta na tua tabela
+        de tarefas?</div>
+    <div class="answer"><b>R:</b> Coluna - DateCreated. Tipo - data/timestamp .</div>
+    <div class="card"><b>15.</b> O que é uma "Chave Primária" no contexto da nossa tabela de Projetos?</div>
+    <div class="answer"><b>R:</b> É o ID daquele item do projeto.</div>
+    <div class="card"><b>16.</b> Se um Projeto for apagado, o que deve acontecer às tarefas que estavam dentro dele?
+    </div>
+    <div class="answer"><b>R:</b> O mesmo que na pergunta 9. Porém é possível fazer com que haja uma regra de segurança que, nesse caso, avisa que há tarefas pendentes dentro do projeto antes que ele seja completamente apagado.</div>
+    <div class="card"><b>17.</b> Como é que o SGBD ajuda quando 100 pessoas tentam criar tarefas ao mesmo tempo?</div>
+    <div class="answer"><b>R:</b> Ajuda através do controle de concorrência, quando dois ou mais utilizadores acessam a mesma informação ao mesmo tempo. </div>
+    <div class="card"><b>18.</b> Desenha a estrutura final da tabela <b>Utilizadores</b> atualizada.</div>
+    <div class="answer"><b>R:</b> <a href="https://shorturl.at/ILAyH" target="_blank">Visualizar tabela aqui.</a></div>
+    <div class="card"><b>19.</b> Desenha a estrutura final da tabela <b>Tarefas</b> atualizada.</div>
+    <div class="answer"><b>R:</b> <a href="https://shorturl.at/7ytYy" target="_blank">Visualizar tabela aqui.</a></div>
+    <div class="card"><b>20.</b> Explica por que é que "Separar a informação em várias tabelas" é melhor do que ter uma
+        tabela gigante com tudo misturado.</div>
+    <div class="answer"><b>R:</b> Suportam alta escalabilidade de informações, guarda informações de maneira mais
+        organizada e, por consequência, tem a busca por informações mais facilitada.</div>
+
+</body>
+</html>
